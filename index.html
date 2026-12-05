@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORINEX.UZ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08060d;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#11091d;padding:25px 15px;
+ text-align:center;border-bottom:2px solid #a000ff;
+}
+.logo{
+ font-size:34px;font-weight:900;
+ color:#c000ff;text-shadow:0 0 18px #a000ff;
+}
+header p{color:#c9a5ff}
+nav{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;padding:18px 8px;
+}
+nav button{
+ background:#1b0b2b;color:#e8caff;
+ border:1px solid #a000ff;border-radius:20px;
+ padding:11px 17px;font-weight:bold;
+}
+nav button:focus,nav button:hover{
+ background:#9400ff;color:white;
+}
+.search{
+ display:block;width:90%;max-width:500px;
+ margin:10px auto 25px;padding:14px;
+ border:1px solid #a000ff;border-radius:12px;
+ background:#160d20;color:white;font-size:16px;
+}
+h2{text-align:center;color:#ce68ff}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;padding:15px;
+}
+.card{
+ background:#160d20;border:1px solid #7d00c9;
+ border-radius:14px;padding:20px;text-align:center;
+ box-shadow:0 0 12px #53008a55;
+}
+.card h3{color:#d58aff}
+.card p{color:#bda5cf;font-size:13px}
+footer{text-align:center;padding:25px;color:#a98abf}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">HORINEX.UZ</div>
+ <p>Anime • Drama • Manhwa</p>
+</header>
+
+<nav>
+ <button onclick="show('anime')">ANIME</button>
+ <button onclick="show('drama')">DRAMA</button>
+ <button onclick="show('manhwa')">MANHWA</button>
+ <button onclick="show('all')">BARCHASI</button>
+</nav>
+
+<input class="search" id="search" placeholder="Qidirish..." oninput="render()">
+
+<h2 id="heading">BARCHASI</h2>
+<div class="grid" id="catalog"></div>
+
+<footer>© HORINEX.UZ | Barcha huquqlar himoyalangan</footer>
+
+<script>
+let section='all';
+let items=[];
+function show(s){
+ section=s;
+ document.getElementById('heading').textContent=
+ s==='all'?'BARCHASI':s.toUpperCase();
+ render();
+}
+function render(){
+ let q=document.getElementById('search').value.toLowerCase();
+ let filtered=items.filter(x=>
+ (section==='all'||x.type===section)&&
+ x.name.toLowerCase().includes(q)
+ );
+ document.getElementById('catalog').innerHTML=
+ filtered.map(x=>`<div class="card">
+ <h3>${x.name}</h3><p>${x.type.toUpperCase()}</p>
+ </div>`).join('')||'<p>Hozircha hech narsa qo‘shilmagan.</p>';
+}
+render();
+</script>
+</body>
+</html>
