@@ -14,8 +14,10 @@ from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 import uvicorn
 
 # ================= SOZLAMALAR =================
-BOT_TOKEN = "SIZNING_BOT_TOKENINGIZ"
-OWNER_ID = 123456789  # O'zingizning Telegram ID raqamingiz
+BOT_TOKEN = "Here is the token for bot Horinex.uz @Horinex_uz_bot:
+
+9159574595:AAGfTHl55blXQuL2ggk_RQBHttvpJSQ9TO8"
+OWNER_ID = 8862675929 # O'zingizning Telegram ID raqamingiz
 WEBAPP_URL = "https://onrender.com"
 
 BAD_WORDS = ["18+", "porno", "sex", "xxx", "fahsh", "yalang'och", "erotika"]
