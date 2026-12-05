@@ -1,176 +1,183 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HORINEX.UZ</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-  body{background:#0b0714;color:#fff;padding-bottom:40px}
-  header{text-align:center;padding:30px 15px 20px;background:linear-gradient(180deg,#1f0d3b 0%,#0b0714 100%)}
-  h1{color:#c048ff;font-size:32px;letter-spacing:2px;text-shadow:0 0 15px rgba(192,72,255,0.6)}
-  .sub{color:#b8a5d6;margin-top:8px;font-size:14px}
-  .cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px}
-  .cat-btn{background:transparent;border:2px solid #8a2be2;color:#fff;padding:10px 20px;border-radius:25px;font-weight:bold;cursor:pointer;transition:0.2s}
-  .cat-btn.active,.cat-btn:hover{background:#8a2be2;box-shadow:0 0 12px #8a2be2}
-  .search-box{padding:0 15px;max-width:500px;margin:10px auto 25px}
-  .search-box input{width:100%;padding:14px 18px;border-radius:14px;border:2px solid #6a1b9a;background:#140c24;color:#fff;font-size:16px;outline:none}
-  .sec-title{text-align:center;color:#c048ff;font-size:22px;margin-bottom:20px;letter-spacing:1px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px;padding:0 15px;max-width:900px;margin:0 auto}
-  .card{background:#160d29;border:1px solid #3a1c6e;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .card img{width:100%;height:210px;object-fit:cover;background:#22133d}
-  .card-body{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-  .badge{font-size:11px;color:#c048ff;font-weight:bold;text-transform:uppercase;margin-bottom:4px}
-  .card-title{font-size:15px;font-weight:bold;margin-bottom:10px;line-height:1.3}
-  .watch-btn{display:block;text-align:center;background:#8a2be2;color:#fff;text-decoration:none;padding:8px;border-radius:8px;font-size:13px;font-weight:bold}
-  .del-btn{margin-top:8px;background:#d32f2f;color:#fff;border:none;padding:6px;border-radius:8px;font-size:12px;cursor:pointer;width:100%}
-  .empty{text-align:center;color:#9e8cb8;padding:30px 15px;grid-column:1/-1}
-  footer{text-align:center;color:#7a6896;font-size:13px;margin-top:50px;padding:15px;user-select:none;cursor:pointer}
-  #adminPanel{display:none;max-width:500px;margin:0 auto 25px;background:#1a0f30;border:2px solid #c048ff;border-radius:16px;padding:18px}
-  #adminPanel h3{color:#c048ff;margin-bottom:12px;text-align:center}
-  #adminPanel input,#adminPanel select{width:100%;padding:11px;margin-bottom:10px;border-radius:10px;border:1px solid #6a1b9a;background:#0b0714;color:#fff;font-size:14px}
-  .save-btn{width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Katalog</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        :root {
+            --bg-dark: #090710;
+            --surface: #130f22;
+            --surface-light: #1c1633;
+            --purple: #b366ff;
+            --purple-soft: rgba(179, 102, 255, 0.14);
+            --text: #f5ebff;
+            --muted: #9b8cb0;
+            --border: #2a2047;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-dark); color: var(--text); overflow-x: hidden; padding-bottom: 75px; }
+
+        /* O'rtadagi kirish eshigi ekrani */
+        .gate-screen {
+            position: fixed; inset: 0; background: var(--bg-dark); z-index: 999;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            padding: 24px; text-align: center;
+        }
+        .gate-box {
+            background: var(--surface); border: 1px solid var(--purple); border-radius: 20px;
+            padding: 28px 22px; max-width: 340px; width: 100%;
+            box-shadow: 0 0 30px rgba(179, 102, 255, 0.2);
+        }
+        .gate-title { font-size: 20px; font-weight: 800; color: var(--purple); margin-bottom: 10px; }
+        .gate-desc { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.4; }
+        .gate-btn {
+            background: var(--purple); color: #090710; font-weight: 800; font-size: 15px;
+            border: none; padding: 13px 20px; border-radius: 12px; width: 100%; cursor: pointer;
+        }
+
+        .topbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 16px; background: #0e0b1a; border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 18px; font-weight: 800; color: var(--purple); letter-spacing: 0.6px; }
+        .top-actions { display: flex; align-items: center; gap: 8px; }
+        .role-pill {
+            padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
+            background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple);
+        }
+        .leave-btn {
+            background: #2e1120; color: #ff6b8b; border: 1px solid #591c38;
+            padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+        }
+
+        .nav-tabs {
+            display: flex; background: #0e0b1a; border-bottom: 1px solid var(--border);
+            position: sticky; top: 49px; z-index: 99;
+        }
+        .nav-item {
+            flex: 1; text-align: center; padding: 11px 4px; font-size: 13px; font-weight: 600;
+            color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s;
+        }
+        .nav-item.active { color: var(--purple); border-bottom-color: var(--purple); background: var(--purple-soft); }
+
+        .slider-track { display: flex; width: 500%; transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .tab-pane { width: 20%; padding: 12px; min-height: calc(100vh - 140px); }
+
+        .filter-box { margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .search-input {
+            width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--text); font-size: 13px; outline: none;
+        }
+        .genres-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+        .genres-row::-webkit-scrollbar { display: none; }
+        .genre-chip {
+            padding: 5px 11px; border-radius: 16px; font-size: 11px; font-weight: 600;
+            background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+            white-space: nowrap; cursor: pointer;
+        }
+        .genre-chip.active { background: var(--purple); color: #090710; border-color: var(--purple); }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; display: flex; flex-direction: column; position: relative;
+        }
+        .card-cover { width: 100%; height: 175px; object-fit: cover; cursor: pointer; background: var(--surface-light); }
+        .fav-btn {
+            position: absolute; top: 8px; right: 8px; background: rgba(9, 7, 16, 0.75);
+            border: 1px solid var(--purple); border-radius: 50%; width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer;
+        }
+        .card-info { padding: 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-genre { font-size: 10px; color: var(--purple); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .card-title { font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; margin-bottom: 4px; }
+        .card-desc { font-size: 11px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .btn-danger-sm {
+            margin-top: 7px; background: #381122; color: #ff6b8b; border: none;
+            padding: 5px; border-radius: 6px; font-size: 11px; cursor: pointer; width: 100%;
+        }
+
+        .pinned-banner {
+            background: linear-gradient(90deg, #21123d, #150d29); border-left: 4px solid var(--purple);
+            padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .chat-stream { display: flex; flex-direction: column; gap: 9px; max-height: 54vh; overflow-y: auto; padding-bottom: 8px; }
+        .bubble {
+            background: var(--surface); border: 1px solid var(--border); padding: 9px 12px;
+            border-radius: 12px; max-width: 86%;
+        }
+        .bubble.mine { align-self: flex-end; background: #221540; border-color: var(--purple); }
+        .bubble-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+        .bubble-name { font-size: 12px; font-weight: 700; color: var(--purple); }
+        .bubble-badge { font-size: 10px; padding: 1px 6px; border-radius: 6px; background: var(--purple-soft); color: #e2c2ff; }
+        .bubble-text { font-size: 13px; line-height: 1.35; word-break: break-word; }
+        .bubble-media { max-width: 100%; border-radius: 8px; margin-top: 6px; max-height: 200px; }
+        .edit-tag { font-size: 10px; color: var(--muted); cursor: pointer; margin-top: 4px; display: inline-block; }
+
+        .stickers-strip { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0; }
+        .sticker-item {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+            padding: 4px 9px; font-size: 18px; cursor: pointer;
+        }
+        .chat-controls { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+        .btn-purple {
+            background: var(--purple); color: #090710; font-weight: 700; border: none;
+            padding: 9px 14px; border-radius: 10px; font-size: 13px; cursor: pointer; white-space: nowrap;
+        }
+
+        .floating-bar { position: fixed; bottom: 14px; right: 14px; display: flex; gap: 8px; z-index: 150; }
+
+        .modal-bg {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+            z-index: 200; align-items: center; justify-content: center; padding: 14px;
+        }
+        .modal-card {
+            background: #130e24; border: 1px solid var(--purple); border-radius: 16px;
+            padding: 16px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        input, select, textarea {
+            background: var(--surface-light); border: 1px solid var(--border); color: #fff;
+            padding: 9px 11px; border-radius: 9px; font-size: 13px; width: 100%; outline: none;
+        }
+        .ep-box {
+            background: var(--surface-light); border: 1px solid var(--border); border-radius: 10px;
+            padding: 10px; display: flex; flex-direction: column; gap: 6px;
+        }
+        .user-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+        }
+        .log-item {
+            font-size: 11px; padding: 6px 8px; background: var(--surface-light);
+            border-radius: 8px; display: flex; justify-content: space-between;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>HORINEX.UZ</h1>
-  <div class="sub">Anime • Drama • Manhwa</div>
-</header>
+    <div class="gate-screen" id="gateScreen">
+        <div class="gate-box">
+            <div class="gate-title" id="gateTitle">✦ Xush kelibsiz!</div>
+            <div class="gate-desc" id="gateDesc">Anime, Drama va Manhwa katalogiga qo'shilish uchun pastdagi tugmani bosing.</div>
+            <button class="gate-btn" id="gateBtn" onclick="enterCatalog()">Asosiy katalogga kirish</button>
+        </div>
+    </div>
 
-<div class="cats">
-  <button class="cat-btn" onclick="setCat('ANIME',this)">ANIME</button>
-  <button class="cat-btn" onclick="setCat('DRAMA',this)">DRAMA</button>
-  <button class="cat-btn" onclick="setCat('MANHWA',this)">MANHWA</button>
-  <button class="cat-btn active" onclick="setCat('BARCHASI',this)">BARCHASI</button>
-</div>
+    <div class="topbar">
+        <div class="logo">✦ KATALOG</div>
+        <div class="top-actions">
+            <div class="role-pill" id="userRoleBadge">Yuklanmoqda...</div>
+            <button class="leave-btn" id="leaveBtn" style="display:none;" onclick="leaveCatalog()">Katalogdan chiqish</button>
+        </div>
+    </div>
 
-<div class="search-box">
-  <input type="text" id="searchInput" placeholder="Qidirish..." oninput="render()">
-</div>
+    <div class="nav-tabs">
+        <div class="nav-item active" onclick="goTab(0)">Anime</div>
+        <div class="nav-item" onclick="goTab(1)">Drama</div>
 
-<div id="adminPanel">
-  <h3>+ Yangi mavzu qo'shish</h3>
-  <input type="text" id="itemTitle" placeholder="Nomi (masalan: Naruto)">
-  <select id="itemCat">
-    <option value="ANIME">ANIME</option>
-    <option value="DRAMA">DRAMA</option>
-    <option value="MANHWA">MANHWA</option>
-  </select>
-  <input type="text" id="itemImg" placeholder="Rasm havolasi (ixtiyoriy)">
-  <input type="text" id="itemLink" placeholder="Ko'rish havolasi (Telegram yoki sayt)">
-  <button class="save-btn" onclick="addItem()">Saqlash</button>
-</div>
-
-<div class="sec-title" id="secTitle">BARCHASI</div>
-<div class="grid" id="grid">
-  <div class="empty">Yuklanmoqda...</div>
-</div>
-
-<footer onclick="secretTap()">© HORINEX.UZ | Barcha huquqlar himoyalangan</footer>
-
-<script>
-  const DB_URL = "https://firebaseio.com";
-  const ADMIN_PASS = "Hori27";
-  let items = {};
-  let currentCat = "BARCHASI";
-  let isAdmin = false;
-  let tapCount = 0;
-
-  function secretTap() {
-    tapCount++;
-    if (tapCount >= 3) {
-      tapCount = 0;
-      if (isAdmin) return;
-      const p = prompt("Admin parolini kiriting:");
-      if (p === ADMIN_PASS) {
-        isAdmin = true;
-        document.getElementById("adminPanel").style.display = "block";
-        render();
-      } else if (p !== null) {
-        alert("Parol noto'g'ri!");
-      }
-    }
-  }
-
-  async function loadItems() {
-    try {
-      const res = await fetch(DB_URL + ".json");
-      items = (await res.json()) || {};
-      render();
-    } catch (e) {
-      document.getElementById("grid").innerHTML = '<div class="empty">Xatolik yuz berdi.</div>';
-    }
-  }
-
-  async function addItem() {
-    const title = document.getElementById("itemTitle").value.trim();
-    const cat = document.getElementById("itemCat").value;
-    const img = document.getElementById("itemImg").value.trim() || "https://placeholder.com";
-    const link = document.getElementById("itemLink").value.trim() || "#";
-    if (!title) return alert("Nomini yozing!");
-
-    await fetch(DB_URL + ".json", {
-      method: "POST",
-      body: JSON.stringify({ title, cat, img, link })
-    });
-
-    document.getElementById("itemTitle").value = "";
-    document.getElementById("itemImg").value = "";
-    document.getElementById("itemLink").value = "";
-    loadItems();
-  }
-
-  async function delItem(id) {
-    if (!confirm("O'chirilsinmi?")) return;
-    await fetch(DB_URL + "/" + id + ".json", { method: "DELETE" });
-    loadItems();
-  }
-
-  function setCat(cat, btn) {
-    currentCat = cat;
-    document.getElementById("secTitle").innerText = cat;
-    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    render();
-  }
-
-  function render() {
-    const q = document.getElementById("searchInput").value.toLowerCase();
-    const grid = document.getElementById("grid");
-    grid.innerHTML = "";
-    const keys = Object.keys(items).reverse();
-    let count = 0;
-
-    keys.forEach(id => {
-      const it = items[id];
-      if ((currentCat === "BARCHASI" || it.cat === currentCat) && it.title.toLowerCase().includes(q)) {
-        count++;
-        grid.innerHTML += `
-          <div class="card">
-            <img src="${it.img}" onerror="this.src='https://placeholder.com'">
-            <div class="card-body">
-              <div>
-                <div class="badge">${it.cat}</div>
-                <div class="card-title">${it.title}</div>
-              </div>
-              <div>
-                <a href="${it.link}" target="_blank" class="watch-btn">Ko'rish</a>
-                ${isAdmin ? `<button class="del-btn" onclick="delItem('${id}')">O'chirish</button>` : ""}
-              </div>
-            </div>
-          </div>`;
-      }
-    });
-
-    if (count === 0) {
-      grid.innerHTML = '<div class="empty">Hozircha hech narsa qo\'shilmagan.</div>';
-    }
-  }
-
-  loadItems();
-</script>
-</body>
-</html>
 
