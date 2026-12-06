@@ -14,8 +14,7 @@ from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 import uvicorn
 
 # ================= SOZLAMALAR =================
-BOT_TOKEN=BOT_TOKEN="9159574595:AAGfTHl55blXQuL2ggk_RQBHttvpJSQ9TO8
-"
+BOT_TOKEN=BOT_TOKEN="Token for the bot Horinex.uz @Horinex_uz_bot has been revoked. New token is:9159574595:AAFAVpF77"
 OWNER_ID = 8862675929 # O'zingizning Telegram ID raqamingiz
 WEBAPP_URL="https://horinex-uz-catalog.onrender.com"
 
