@@ -15,8 +15,6 @@ import uvicorn
 
 # ================= SOZLAMALAR =================
 BOT_TOKEN = "Here is the token for bot Horinex.uz @Horinex_uz_bot:
-
-9159574595:AAGfTHl55blXQuL2ggk_RQBHttvpJSQ9TO8"
 OWNER_ID = 8862675929 # O'zingizning Telegram ID raqamingiz
 WEBAPP_URL = "https://horinex-uz-catalog.onrender.com"
 
