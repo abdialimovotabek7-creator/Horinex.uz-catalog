@@ -56,11 +56,17 @@ async def cmd_start(message: types.Message):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await bot.delete_webhook(drop_pending_updates=True)
-    task = asyncio.create_task(dp.start_polling(bot))
+    task = None
+    try:
+        await bot.delete_webhook(drop_pending_updates=True)
+        task = asyncio.create_task(dp.start_polling(bot))
+    except Exception as e:
+        logging.error(f"BOT TOKEN XATOSI: {e}")
     yield
-    task.cancel()
+    if task:
+        task.cancel()
     await bot.session.close()
+
 
 app = FastAPI(lifespan=lifespan)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
