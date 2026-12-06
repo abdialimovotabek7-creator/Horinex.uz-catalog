@@ -281,4 +281,6 @@ async def api_add_episode(
 @app.post("/api/delete_item")
 async def api_delete_item(request: Request):
     data = await request.json()
-    if int(data.get("user_id")) != OWNER_ID:
+   if int(data.get("user_id")) != OWNER_ID:
+    return
+
