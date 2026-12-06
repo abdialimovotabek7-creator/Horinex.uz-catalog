@@ -1,6 +1,7 @@
-aiogram
-fastapi
-uvicorn
-python-multipart
+
+flask
+requests
+gunicorn
+
 
 
