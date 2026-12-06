@@ -9,7 +9,7 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.filters import CommandStart
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 
-BOT_TOKEN = "YANGI_TOKENINGIZNI_SHU_YERGA_YOZING"
+BOT_TOKEN="9159574595:AAG2XSP_aM8wxWn5iT_Wa2AxoRIob6Kr4Sw"
 OWNER_ID = 8862675929
 WEBAPP_URL = "https://horinex-uz-catalog.onrender.com"
 BAD_WORDS = ["18+", "porno", "sex", "xxx", "fahsh", "yalang'och", "erotika", "jalab", "sik", "kot", "qo'toq", "am", "gandon", "blyat", "suka", "nahuy"]
