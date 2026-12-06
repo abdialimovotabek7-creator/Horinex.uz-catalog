@@ -12,7 +12,7 @@ from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 
 # ==================== SOZLAMALAR ====================
 # DIQQAT: @BotFather dan olgan YANGI tokeningizni quyidagi qo'shtirnoq ichiga yozing:
-BOT_TOKEN = "YANGI_TOKENINGIZNI_SHU_YERGA_YOZING"
+BOT_TOKEN =    "9159574595:AAEemMoCrzRCEILpjAjhKgkllNIkZ7vAFzc"
 
 OWNER_ID = 8862675929
 WEBAPP_URL = "https://horinex-uz-catalog.onrender.com"
