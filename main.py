@@ -69,6 +69,7 @@ async def lifespan(app: FastAPI):
     if bot:
         await bot.session.close()
 
+
 app = FastAPI(lifespan=lifespan)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
