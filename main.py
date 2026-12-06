@@ -16,7 +16,7 @@ import uvicorn
 # ================= SOZLAMALAR =================
 BOT_TOKEN = "Here is the token for bot Horinex.uz @Horinex_uz_bot:
 OWNER_ID = 8862675929 # O'zingizning Telegram ID raqamingiz
-WEBAPP_URL = "https://horinex-uz-catalog.onrender.com"
+WEBAPP_URL="https://horinex-uz-catalog.onrender.com"
 
 BAD_WORDS = ["18+", "porno", "sex", "xxx", "fahsh", "yalang'och", "erotika"]
 # ==============================================
